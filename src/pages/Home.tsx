@@ -32,7 +32,7 @@ const Home = () => (
     </section>
 
     <section aria-labelledby="done">
-      <h2 id="done">Things I&rsquo;ve done</h2>
+      <h2 id="done">Misc</h2>
       <ul className="rows">
         {feats.map((f) => (
           <li key={f.text}>{f.href ? <Ext href={f.href}>{f.text}</Ext> : <span>{f.text}</span>}</li>
