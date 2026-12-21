@@ -9,7 +9,9 @@ const OldPost = () => <Navigate to={`/writing/${useParams().slug}`} replace />;
 // a new page starts at the top
 const ScrollTop = () => {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return null;
 };
 

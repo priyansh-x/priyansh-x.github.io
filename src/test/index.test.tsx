@@ -35,3 +35,15 @@ describe("site", () => {
     expect(screen.getAllByText(/maybe yes, maybe no/).length).toBeGreaterThan(0);
   });
 });
+
+describe("navigation", () => {
+  it("opens a post from the home page by clicking", async () => {
+    const { default: App } = await import("@/App");
+    const { fireEvent } = await import("@testing-library/react");
+    window.history.pushState({}, "", "/");
+    render(<App />);
+    fireEvent.click(screen.getByRole("link", { name: "The Chinese Farmer" }));
+    expect(await screen.findByRole("heading", { name: "The Chinese Farmer" })).toBeInTheDocument();
+    expect(screen.getAllByText(/maybe yes, maybe no/).length).toBeGreaterThan(0);
+  });
+});

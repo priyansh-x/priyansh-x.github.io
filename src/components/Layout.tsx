@@ -26,7 +26,7 @@ const Layout = ({ children }: { children: ReactNode }) => (
     <main>{children}</main>
 
     <footer className="foot">
-      <a href={`mailto:${EMAIL}`}>email</a>
+      <a href={`mailto:${EMAIL}`}>f20250479 [at] pilani [dot] bits-pilani [dot] ac [dot] in</a>
       <Ext href={RESUME_URL}>resume</Ext>
     </footer>
   </div>
