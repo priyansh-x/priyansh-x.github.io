@@ -1,6 +1,11 @@
 import { Link } from "react-router-dom";
 import Layout, { Ext } from "@/components/Layout";
 import { feats, formatDate, posts, projects } from "@/content";
+import * as report from "@/reports/SupportIntent";
+
+const writing = [...posts.map((p) => ({ slug: p.slug, title: p.title, date: p.date })), report].sort((a, b) =>
+  b.date.localeCompare(a.date),
+);
 
 const Home = () => (
   <Layout>
@@ -43,7 +48,7 @@ const Home = () => (
     <section aria-labelledby="writing">
       <h2 id="writing">Writing</h2>
       <ul className="rows">
-        {posts.map((p) => (
+        {writing.map((p) => (
           <li key={p.slug}>
             <Link to={`/writing/${p.slug}`}>{p.title}</Link>
             <span className="meta">{formatDate(p.date)}</span>

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import Home from "./pages/Home";
 import Post from "./pages/Post";
+import SupportIntent, { slug as reportSlug } from "./reports/SupportIntent";
 
 // old links from the first site lived at /logx/<slug>
 const OldPost = () => <Navigate to={`/writing/${useParams().slug}`} replace />;
@@ -20,6 +21,7 @@ const App = () => (
     <ScrollTop />
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path={`/writing/${reportSlug}`} element={<SupportIntent />} />
       <Route path="/writing/:slug" element={<Post />} />
       <Route path="/logx/:slug" element={<OldPost />} />
       <Route path="*" element={<Navigate to="/" replace />} />
