@@ -12,7 +12,7 @@ export const socials = [
 
 export const projects = [
   { name: "DevStats", href: "https://devstats.me", blurb: "telemetry and a leaderboard for AI coding tools" },
-  { name: "Sloppy", href: "https://github.com/priyansh-x/sloppy-reels", blurb: "an AI video feed, generated instead of curated" },
+  { name: "Saathi", href: "https://x-navy-tau.vercel.app", blurb: "a morning phone call that checks in on aging parents" },
   { name: "Agent Passport", href: "https://github.com/priyansh-x/agent-passport", blurb: "authorization for AI agents in ten lines" },
 ];
 

@@ -10,13 +10,9 @@ const Home = () => (
         I study electrical engineering at <Ext href="https://www.bits-pilani.ac.in/pilani/">BITS Pilani</Ext>.
       </p>
       <p>
-        I&rsquo;m a generalist intern at <Ext href="https://www.samora.ai/">Samora AI (YC W26)</Ext>, building AI agents
-        that automate enterprise workflows. I also work on capital advisory and tech at{" "}
-        <Ext href="https://www.conquestbits.org/">Conquest</Ext>, India&rsquo;s largest student-run startup accelerator.
-      </p>
-      <p>
-        Rockets are what got me into all of this. I trekked to Everest Base Camp with my dad, play sport to stay sane, and
-        follow geopolitics because the world is being written right now.
+        I work on capital advisory and tech at <Ext href="https://www.conquestbits.org/">Conquest</Ext>, India&rsquo;s
+        largest student-run startup accelerator. Before that, I was a generalist intern at{" "}
+        <Ext href="https://www.samora.ai/">Samora AI (YC W26)</Ext>, building AI agents for enterprise workflows.
       </p>
       <p>I want to do hard things.</p>
     </section>
