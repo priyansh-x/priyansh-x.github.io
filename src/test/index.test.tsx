@@ -22,6 +22,7 @@ describe("site", () => {
     expect(screen.getByRole("heading", { name: "Priyansh Joshi" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Samora AI (YC W26)" })).toHaveAttribute("href", "https://www.samora.ai/");
     expect(screen.getByText("I want to do hard things.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Type at 173 WPM" })).toHaveAttribute("href", "https://monkeytype.com/profile/PriyanshX");
   });
 
   it("links every post to its own page", () => {

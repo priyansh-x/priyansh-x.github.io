@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Layout, { Ext } from "@/components/Layout";
-import { formatDate, posts, projects } from "@/content";
+import { feats, formatDate, posts, projects } from "@/content";
 
 const Home = () => (
   <Layout>
@@ -27,6 +27,15 @@ const Home = () => (
               <span className="muted"> &mdash; {p.blurb}</span>
             </span>
           </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="done">
+      <h2 id="done">Things I&rsquo;ve done</h2>
+      <ul className="rows">
+        {feats.map((f) => (
+          <li key={f.text}>{f.href ? <Ext href={f.href}>{f.text}</Ext> : <span>{f.text}</span>}</li>
         ))}
       </ul>
     </section>

@@ -16,6 +16,14 @@ export const projects = [
   { name: "Agent Passport", href: "https://github.com/priyansh-x/agent-passport", blurb: "authorization for AI agents in ten lines" },
 ];
 
+// small things worth a line
+export const feats: { text: string; href?: string }[] = [
+  { text: "Trekked to Everest Base Camp with my dad" },
+  { text: "Type at 173 WPM", href: "https://monkeytype.com/profile/PriyanshX" },
+  { text: "Play a lot of sports" },
+  { text: "Learning how to learn" },
+];
+
 export type Post = { slug: string; title: string; date: string; body: string[] };
 
 export const posts: Post[] = [
