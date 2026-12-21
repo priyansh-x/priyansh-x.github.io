@@ -1,6 +1,6 @@
 # priyanshx.tech
 
-A hand-scrawled page, white ink on black: *Priyansh's Website*, *i want to do hard things*, four scribbled links and a rocket with a face (click it). Every letter is generated pen strokes with a wobble, written out on load. No fonts.
+A small, plain personal site: name, an about section, projects and writing, in a narrow column of light text on near-black. Content lives in `src/content.ts`.
 
 Vite + React + TypeScript. The page is `src/pages/Index.tsx`, the styles are `src/index.css`. Fonts: Instrument Serif and JetBrains Mono (Google Fonts).
 

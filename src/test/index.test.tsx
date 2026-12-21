@@ -1,30 +1,37 @@
 import { render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import Index from "@/pages/Index";
+import { MemoryRouter } from "react-router-dom";
+import { describe, expect, it } from "vitest";
+import Home from "@/pages/Home";
+import Post from "@/pages/Post";
+import { Route, Routes } from "react-router-dom";
+import { posts } from "@/content";
 
-describe("home", () => {
-  beforeEach(() => {
-    vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new Error("offline"))));
+const at = (path: string) =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/writing/:slug" element={<Post />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+
+describe("site", () => {
+  it("leads with the name and the about section", () => {
+    at("/");
+    expect(screen.getByRole("heading", { name: "Priyansh Joshi" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Samora AI (YC W26)" })).toHaveAttribute("href", "https://www.samora.ai/");
+    expect(screen.getByText("I want to do hard things.")).toBeInTheDocument();
   });
 
-  it("says the line", () => {
-    render(<Index />);
-    expect(screen.getByRole("heading", { name: /I want to do hard things\./ })).toBeInTheDocument();
+  it("links every post to its own page", () => {
+    at("/");
+    for (const p of posts) expect(screen.getByRole("link", { name: p.title })).toHaveAttribute("href", `/writing/${p.slug}`);
   });
 
-  it("signs it", () => {
-    render(<Index />);
-    expect(screen.getByRole("heading", { name: /Priyansh’s Website/ })).toBeInTheDocument();
-  });
-
-  it("has a rocket you can launch", () => {
-    render(<Index />);
-    expect(screen.getByRole("button", { name: "Launch the rocket" })).toBeInTheDocument();
-  });
-
-  it("links out with labelled icons only", () => {
-    render(<Index />);
-    expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/priyansh-x");
-    expect(screen.getAllByRole("link")).toHaveLength(4);
+  it("renders a post", () => {
+    at("/writing/the-chinese-farmer");
+    expect(screen.getByRole("heading", { name: "The Chinese Farmer" })).toBeInTheDocument();
+    expect(screen.getAllByText(/maybe yes, maybe no/).length).toBeGreaterThan(0);
   });
 });
