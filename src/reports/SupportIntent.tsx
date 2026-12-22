@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Layout, { Ext } from "@/components/Layout";
+import Bars from "./Bars";
 import { rows } from "./supportIntentData";
 
 export const slug = "42-models-one-support-queue";
@@ -11,78 +12,12 @@ const STUDY = "https://github.com/priyansh-x/pord/blob/claude/practical-dirac-6b
 const SOURCE =
   "https://github.com/priyansh-x/pord/blob/claude/practical-dirac-6bo2q7/case-studies/sources/cursor-support-intent-benchmark-2026-12-21.md";
 
-type Lang = "all" | "en" | "hi" | "hinglish";
-const LANGS: [Lang, string][] = [
+const LANGS: [string, string][] = [
   ["all", "all"],
   ["en", "english"],
   ["hi", "hindi"],
   ["hinglish", "hinglish"],
 ];
-const WHY: Record<string, string> = {
-  base: "baseline",
-  quality: "fell short",
-  cost: "matched, costs more",
-  price: "matched, no price",
-  licence: "matched, licence",
-};
-
-const pts = (d: number) => {
-  const p = Math.round(d * 1000) / 10;
-  return `${p > 0 ? "+" : p < 0 ? "\u2212" : "\u00b1"}${Math.abs(p).toFixed(1)}`;
-};
-
-const Chart = () => {
-  const [lang, setLang] = useState<Lang>("all");
-  const [all, setAll] = useState(false);
-  const base = rows.find((r) => r.why === "base")!;
-  const b = base[lang];
-  const sorted = useMemo(
-    () => [base, ...rows.filter((r) => r !== base).sort((x, y) => y[lang] - x[lang])],
-    [lang, base],
-  );
-  const shown = all ? sorted : sorted.slice(0, 12);
-
-  return (
-    <figure className="chart">
-      <div className="chart-top">
-        <span className="meta">accuracy on 300 held-out tickets</span>
-        <span className="seg" role="group" aria-label="Language">
-          {LANGS.map(([k, t]) => (
-            <button key={k} aria-pressed={lang === k} onClick={() => setLang(k)}>
-              {t}
-            </button>
-          ))}
-        </span>
-      </div>
-      <ul className="bars" style={{ ["--b" as string]: `${b * 100}%` }}>
-        {shown.map((r) => (
-          <li key={r.id} className={r.why}>
-            <span className="bar-name">
-              {r.id}
-              <small>{r.where}</small>
-            </span>
-            <span className="bar-track">
-              <span className="bar-fill" style={{ width: `${r[lang] * 100}%` }} />
-              <span className="bar-mark" />
-            </span>
-            <span className="bar-val">
-              {r[lang].toFixed(3)}
-              <small>{r.why === "base" ? r.cost : `${pts(r[lang] - b)} pts, ${r.cost}`}</small>
-            </span>
-            <span className="bar-why">{WHY[r.why]}</span>
-          </li>
-        ))}
-      </ul>
-      <button className="more" onClick={() => setAll(!all)}>
-        {all ? "show the top 12" : `show all ${rows.length} models`}
-      </button>
-      <figcaption className="meta">
-        The line is the baseline. Gap in percentage points; cost in rupees per 1,000 requests. Self-hosted cost uses
-        pord&rsquo;s default GPU table, not a measured bill.
-      </figcaption>
-    </figure>
-  );
-};
 
 const SupportIntent = () => {
   useEffect(() => {
@@ -127,7 +62,7 @@ const SupportIntent = () => {
           </li>
         </ul>
 
-        <Chart />
+        <Bars rows={rows} langs={LANGS} label="accuracy on 300 held-out tickets" />
 
         <h3>Four matched it. Each was stopped by something else.</h3>
         <ul className="facts">

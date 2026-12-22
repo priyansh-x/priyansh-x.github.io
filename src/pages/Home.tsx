@@ -2,8 +2,9 @@ import { Link } from "react-router-dom";
 import Layout, { Ext } from "@/components/Layout";
 import { feats, formatDate, posts, projects } from "@/content";
 import * as report from "@/reports/SupportIntent";
+import * as massive from "@/reports/Massive";
 
-const writing = [...posts.map((p) => ({ slug: p.slug, title: p.title, date: p.date })), report].sort((a, b) =>
+const writing = [...posts.map((p) => ({ slug: p.slug, title: p.title, date: p.date })), report, massive].sort((a, b) =>
   b.date.localeCompare(a.date),
 );
 
